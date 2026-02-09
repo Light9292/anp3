@@ -1,0 +1,14 @@
+﻿# Conda environments
+.conda*/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Outputs
+outputs/
+
+# Dataset
+data/
+dataset/

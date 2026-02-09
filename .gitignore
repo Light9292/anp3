@@ -1,0 +1,16 @@
+﻿# env / conda / venv
+.conda*/
+.venv/
+venv/
+
+# VS Code / IDE
+.vscode/
+.claude/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# OS junk
+.DS_Store
+Thumbs.db

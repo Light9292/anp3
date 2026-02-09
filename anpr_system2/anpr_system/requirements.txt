@@ -1,0 +1,43 @@
+# Core dependencies
+# PyTorch (GPU): use the official PyTorch wheel index to get CUDA-enabled builds.
+# If you need a different CUDA build, change cu124 accordingly (e.g. cu121).
+--extra-index-url https://download.pytorch.org/whl/cu124
+torch>=2.0.0
+torchvision>=0.15.0
+ultralytics>=8.0.0
+numpy>=1.24.0
+opencv-python>=4.8.0
+Pillow>=10.0.0
+
+# GUI
+# tkinter ships with Python on Windows; there is no 'tk' package on pip.
+# (If tkinter is missing, install it via your Python/Conda distribution.)
+
+# Data handling
+pandas>=2.0.0
+
+# Progress bar
+tqdm>=4.65.0
+
+# Image augmentation (optional)
+# On Windows + Python 3.14, some transitive deps may require MSVC Build Tools.
+albumentations>=1.3.0; python_version < '3.14'
+
+# ONNX support (optional)
+# Note: onnxruntime/onnxruntime-gpu wheels may lag behind new Python versions on Windows.
+# For Python 3.14, install ONNX Runtime separately once wheels are available.
+onnxruntime-gpu>=1.15.0; python_version < '3.14'
+
+# Utilities
+pyyaml>=6.0
+
+# Local API (optional)
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+
+# Super-resolution (optional, for low-res plate crops)
+# Real-ESRGAN / ESRGAN integration (enabled via crnn_use_esrgan / CRNNInference(use_esrgan=True))
+# Install only if you want SR:
+# realesrgan>=0.3.0
+# basicsr>=1.4.2

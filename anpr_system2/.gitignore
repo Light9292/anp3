@@ -1,0 +1,24 @@
+﻿# Conda environments
+.conda*/
+
+# Virtual environments
+anpr_system/.venv/
+anpr_system/venv/
+anpr_system/env/
+.venv/
+venv/
+env/
+
+# Outputs
+outputs/
+anpr_system/outputs/
+
+# Dataset
+data/
+dataset/
+anpr_system/data/
+anpr_system/dataset/
+
+# Python cache
+__pycache__/
+*.pyc

@@ -1,0 +1,251 @@
+# ANPR System Configuration
+# File di configurazione esempio (opzionale)
+
+# ==========================================
+# DATASET CONFIGURATION
+# ==========================================
+dataset:
+  # Directory base dataset
+  base_dir: "data"
+  
+  # Directory crop per training OCR
+  crops_dir: "C:\\Users\\scugl\\Desktop\\anpr_system (1)\\anpr_system\\outputs\\crops_extracted"
+  
+  # Validazione pattern targa italiana
+  validate_italian_pattern: true
+  
+  # Pattern targa custom (se validate_italian_pattern=false)
+  # Esempio: '^[A-Z]{2}[0-9]{3}[A-Z]{2}$' (italiano)
+  custom_pattern: null
+
+# ==========================================
+# YOLO DETECTOR CONFIGURATION
+# ==========================================
+yolo:
+  # Path modello default
+  model_path: "models/yolo/best.pt"
+  
+  # Confidence threshold
+  conf_threshold: 0.25
+  
+  # IOU threshold NMS
+  iou_threshold: 0.45
+  
+  # Device (auto, cpu, cuda, cuda:0)
+  device: "auto"
+
+# ==========================================
+# CRNN CONFIGURATION
+# ==========================================
+crnn:
+  # Architettura
+  architecture:
+    img_height: 32
+    img_width: 128
+    rnn_hidden: 256
+    num_rnn_layers: 2
+  
+  # Charset
+  charset: "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+  
+  # Weights paths
+  weights:
+    best: "outputs/crnn_weights/best.pt"
+    last: "outputs/crnn_weights/last.pt"
+
+# ==========================================
+# TRAINING CONFIGURATION
+# ==========================================
+training:
+  # Hyperparameters
+  epochs: 50
+  batch_size: 32
+  learning_rate: 0.001
+  
+  # Data split
+  train_split: 0.8  # 80% train, 20% val
+  
+  # DataLoader
+  num_workers: 4
+  pin_memory: true
+  
+  # Augmentation
+  augmentation:
+    # Preset: 'light', 'medium', 'heavy'
+    preset: 'medium'  # Consigliato per produzione
+    
+    # Configurazione custom (avanzato)
+    # Se null, usa preset
+    custom:
+      # Blur
+      blur:
+        enabled: true
+        gaussian_prob: 0.4
+        median_prob: 0.3
+        motion_prob: 0.3
+        kernel_size_range: [3, 7]
+      
+      # Luminosità/Contrasto
+      brightness_contrast:
+        enabled: true
+        brightness_limit: 0.3
+        contrast_limit: 0.3
+        prob: 0.5
+      
+      # Rumore
+      noise:
+        enabled: true
+        gaussian_prob: 0.4
+        gaussian_var_range: [10, 30]
+        iso_prob: 0.3
+      
+      # Compressione JPEG
+      jpeg_compression:
+        enabled: true
+        quality_range: [70, 95]
+        prob: 0.3
+      
+      # Geometria
+      rotation:
+        enabled: true
+        limit: 2  # ±2 gradi
+        prob: 0.3
+      
+      perspective:
+        enabled: true
+        scale_range: [0.02, 0.05]
+        prob: 0.2
+      
+      # Occlusioni
+      cutout:
+        enabled: true
+        max_holes: 2
+        max_size: 8
+        prob: 0.2
+  
+  # Optimizer
+  optimizer:
+    type: "Adam"
+    weight_decay: 0.0
+    betas: [0.9, 0.999]
+  
+  # Learning Rate Scheduler
+  scheduler:
+    type: "ReduceLROnPlateau"
+    mode: "min"
+    factor: 0.5
+    patience: 5
+    min_lr: 1.0e-6
+  
+  # Gradient
+  gradient_clip_norm: 5.0
+  
+  # CTC Loss
+  ctc_loss:
+    reduction: "mean"
+    zero_infinity: true
+  
+  # Checkpointing
+  save_best: true
+  save_last: true
+  save_frequency: 10  # Salva ogni N epochs
+
+# ==========================================
+# INFERENCE CONFIGURATION
+# ==========================================
+inference:
+  # Device
+  device: "auto"  # auto, cpu, cuda
+  
+  # Output
+  output_dir: "risultati"
+  
+  # Export formats
+  export:
+    annotated_images: true
+    json_report: true
+    csv_report: true
+  
+  # Annotation style
+  annotation:
+    bbox_color: [0, 255, 0]  # Green (BGR)
+    bbox_thickness: 2
+    font_scale: 0.6
+    font_thickness: 2
+    text_color: [0, 0, 0]  # Black (BGR)
+
+# ==========================================
+# SYSTEM CONFIGURATION
+# ==========================================
+system:
+  # GPU
+  cuda:
+    # Richiedi GPU per training
+    require_gpu_for_training: true
+    
+    # Device ID (se multiple GPU)
+    device_id: 0
+    
+    # Mixed precision training (FP16)
+    mixed_precision: false
+  
+  # Logging
+  logging:
+    level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+    log_to_file: false
+    log_file: "anpr.log"
+  
+  # Seed per riproducibilità
+  random_seed: 42
+
+# ==========================================
+# ADVANCED SETTINGS
+# ==========================================
+advanced:
+  # CTC Decoding
+  ctc_decode:
+    method: "greedy"  # greedy, beam_search
+    beam_width: 10  # Se beam_search
+  
+  # Post-processing
+  postprocessing:
+    # Validazione pattern dopo OCR
+    validate_output: true
+    
+    # Correzione caratteri confondibili
+    character_correction:
+      enabled: false
+      rules:
+        "0": "O"
+        "1": "I"
+  
+  # Performance
+  performance:
+    # Cache preprocessed images
+    cache_preprocessed: false
+    
+    # Prefetch data
+    prefetch_factor: 2
+
+# ==========================================
+# PATHS
+# ==========================================
+paths:
+  # Directory base progetto
+  project_root: "."
+  
+  # Outputs
+  outputs_dir: "outputs"
+  
+  # Models
+  models_dir: "models"
+  
+  # Logs
+  logs_dir: "logs"
+
+# ==========================================
+# NOTE
+# ==========================================
+# Questo file è opzionale.
+# Il sistema usa configurazione hardcoded in ANPRConfig se non presente.
+# Per usare questo file, modificare i moduli per caricare config da YAML.
